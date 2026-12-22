@@ -1,0 +1,9 @@
+# Echte Daten von Kindern gehören nie ins Repo
+/kind/
+/kinder/
+/privat/
+
+.DS_Store
+__pycache__/
+.env
+tmp/

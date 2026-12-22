@@ -1,0 +1,27 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag passt zur Version
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+      - run: python3 scripts/pruefen.py
+      - name: Dateien packen
+        run: |
+          mkdir paket
+          cp dist/chatgpt/* docs/index.html paket/
+          cp -r beispiel/sarah paket/beispiel-sarah
+          (cd paket && zip -qr ../tutorbaukasten-chatgpt.zip .)
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="$(cat VERSION)" '/^## \[/{an=index($0,"[" v "]")>0; next} an' CHANGELOG.md > notizen.md
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notizen.md \
+            tutorbaukasten-chatgpt.zip dist/chatgpt/*

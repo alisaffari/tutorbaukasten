@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorbaukasten einrichten</title>
+<style>
+:root{--bg:#fbfaf6;--karte:#fff;--text:#22302e;--leise:#5b6a67;--akzent:#0f6b5c;--rand:#dcded6;--hinweis:#fdf1d8}
+@media (prefers-color-scheme:dark){:root{--bg:#151b1a;--karte:#1e2625;--text:#eaf0ee;--leise:#a9b7b3;--akzent:#6fd0bd;--rand:#35403e;--hinweis:#3a321d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:1.25rem;margin:0 0 8px}
+p{margin:0 0 12px}ol,ul{padding-left:1.3em;margin:0 0 12px}li{margin:4px 0}
+.leise{color:var(--leise);font-size:.92rem}
+section{background:var(--karte);border:1px solid var(--rand);border-radius:14px;padding:20px;margin:20px 0}
+.hinweis{background:var(--hinweis)}
+button{font:inherit;font-weight:650;min-height:52px;width:100%;padding:12px 18px;border-radius:12px;border:2px solid var(--akzent);background:var(--akzent);color:var(--bg);cursor:pointer}
+button.zweit{background:transparent;color:var(--akzent)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
+textarea{width:100%;height:180px;margin-top:12px;font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--text);border:1px solid var(--rand);border-radius:8px;padding:10px}
+summary{cursor:pointer;padding:10px 0;color:var(--leise)}
+code{background:var(--bg);padding:1px 6px;border-radius:5px}
+</style>
+</head>
+<body>
+<main>
+<h1>Bau deinem Kind einen eigenen Lerntutor</h1>
+<p>Für ChatGPT, am besten mit dem Tarif Go oder höher. Du brauchst nur dein Handy oder deinen Computer.</p>
+
+<section class="hinweis">
+<h2>Vorher: Training abschalten</h2>
+<p>Öffne in ChatGPT <b>Einstellungen → Datenkontrollen</b> und schalte <b>„Das Modell für alle verbessern“</b> aus. Mach das auch im Konto deines Kindes.</p>
+<p class="leise">Das gilt nur für neue Chats. Gespeichert werden Chats trotzdem, bis du sie löschst.</p>
+</section>
+
+<section>
+<h2>1. Projekt anlegen</h2>
+<p>Tippe in ChatGPT auf <b>Neues Projekt</b> und gib ihm einen Namen, zum Beispiel „Lernen mit Sarah“.</p>
+<p>Kopiere diesen Text und füge ihn im Projekt bei den <b>Anweisungen</b> ein:</p>
+<button type="button" data-kopiere="anweisung">Projekt-Anweisung kopieren</button>
+<details><summary>Text ansehen</summary><textarea id="anweisung" readonly aria-label="Projekt-Anweisung">{{ANWEISUNG}}</textarea></details>
+</section>
+
+<section>
+<h2>2. Tutorwissen hinzufügen</h2>
+<p>Lade die Datei herunter und füge sie im Projekt bei den <b>Quellen</b> oder <b>Dateien</b> hinzu.</p>
+<button type="button" data-lade="wissen" data-name="tutorwissen.md">tutorwissen.md herunterladen</button>
+<textarea id="wissen" hidden>{{WISSEN}}</textarea>
+</section>
+
+<section>
+<h2>3. „Start“ schreiben</h2>
+<p>Öffne im Projekt einen neuen Chat und schreib <code>Start</code>. Der Tutor stellt dir jetzt Fragen zu deinem Kind. Du kannst tippen oder alles per Sprache beantworten.</p>
+<p>Am Ende bekommst du ein <b>Kinderprofil</b> und einen <b>Lernstand</b>. Speichere beide über das Menü der Nachricht mit <b>„Zu Projektquellen hinzufügen“</b>. Danach kann dein Kind loslegen.</p>
+</section>
+
+<section>
+<h2>Freiwillig: Eltern-Datei</h2>
+<p>Diagnosen und Vertrauliches kommen in eine eigene, verschlüsselte Datei. Öffne dafür einen neuen Chat <b>außerhalb</b> des Projekts und füge diesen Text ein:</p>
+<button type="button" class="zweit" data-kopiere="eltern">Eltern-Chat kopieren</button>
+<details><summary>Text ansehen</summary><textarea id="eltern" readonly aria-label="Eltern-Chat">{{ELTERN}}</textarea></details>
+<p><b>Merk dir das Passwort gut.</b> Geht es verloren, musst du die Eltern-Datei neu anlegen. Kinderprofil und Lernstände bleiben erhalten.</p>
+<p class="leise">Das sind Gesundheitsdaten, und OpenAI verarbeitet sie. Die Verschlüsselung verhindert nur, dass dein Kind sie zufällig liest. Lösch den Chat danach.</p>
+</section>
+
+<p class="leise">Tutorbaukasten v{{VERSION}}, frei und quelloffen (MIT-Lizenz). Kein Angebot von OpenAI.</p>
+<p role="status" aria-live="polite" id="status" class="leise"></p>
+</main>
+<script>
+const status = document.getElementById('status');
+function melde(knopf, text) {
+  const alt = knopf.dataset.text || (knopf.dataset.text = knopf.textContent);
+  knopf.textContent = text; status.textContent = text;
+  setTimeout(() => { knopf.textContent = alt; }, 2500);
+}
+document.querySelectorAll('[data-kopiere]').forEach(k => k.addEventListener('click', async () => {
+  const feld = document.getElementById(k.dataset.kopiere);
+  try { await navigator.clipboard.writeText(feld.value); melde(k, 'Kopiert ✓'); }
+  catch (e) {
+    feld.closest('details').open = true; feld.focus(); feld.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+    melde(k, ok ? 'Kopiert ✓' : 'Bitte den markierten Text kopieren');
+  }
+}));
+document.querySelectorAll('[data-lade]').forEach(k => k.addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([document.getElementById(k.dataset.lade).value], {type: 'text/markdown'}));
+  a.download = k.dataset.name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  melde(k, 'Datei wird geladen ✓');
+}));
+</script>
+</body>
+</html>
