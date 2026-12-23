@@ -11,7 +11,7 @@ Sarah gibt es nicht. Alle Angaben sind erfunden. Mit ihr kannst du den Tutor aus
 | `material/checkliste-mathe.png` | Checkliste der Lehrkraft |
 | `material/uebungsblatt-sarah.png` | Sarahs ausgefülltes Übungsblatt mit Fehlern |
 
-**So probierst du es aus:** Richte das Projekt nach der Anleitung ein, lade zusätzlich `kinderprofil.md`, `lernstand.md` und `Eltern-Datei.txt` hoch und schreib:
+**So probierst du es aus:** Füge die Projekt-Anweisung in ein neues Projekt ein. Statt „Start“ zu schreiben, lade `kinderprofil.md`, `lernstand.md` und `Eltern-Datei.txt` hoch und schreib:
 
 > Hallo, ich bin Sarah. Tu so, als wäre heute Montag, der 11. Januar 2027.
 

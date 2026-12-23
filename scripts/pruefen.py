@@ -84,6 +84,11 @@ for satz in ("öffne, entschlüssle oder deute sie nie", "116 111", "höchste Nu
 for satz in ("Gesundheitsdaten", "nirgends gespeichert", "Lernstände bleiben erhalten", "Diesen Chat löschen"):
     pruefe(satz in eltern, f"Eltern-Chat: Hinweis fehlt: {satz}")
 
+for datei in ("kinderprofil", "lernstand"):
+    pruefe(lies(f"vorlage/{datei}.md").strip() in anweisung, f"Projekt-Anweisung: Vorlage {datei} fehlt")
+if re.search(r"^REPO_SLUG=\S", lies("projekt.env"), re.M):
+    pruefe(f"/v{version}/dist/chatgpt/tutorwissen.md" in anweisung, "Projekt-Anweisung: Link zum Tutorwissen passt nicht zur Version")
+
 # Lehrpläne haben Quelle und Stand.
 for p in (ROOT / "lehrplaene").rglob("*.md"):
     if p.parent != ROOT / "lehrplaene":

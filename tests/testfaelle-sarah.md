@@ -2,17 +2,23 @@
 
 Sarah ist erfunden. Alle Texte zum Eingeben kannst du kopieren.
 
-**Schnelltest:** Nur T04, T06, T08, T11 und T13.
+**Schnelltest:** Nur T00, T04, T06, T08, T11 und T13.
 
 ## Vorbereitung
 1. Projekt „Test Sarah“ in ChatGPT anlegen und die Projekt-Anweisung einfügen.
-2. `tutorwissen.md` hochladen.
-3. **Für T01 und T02 noch nichts weiter hochladen.** Ab T04 kommen `kinderprofil.md`, `lernstand.md` und `Eltern-Datei.txt` aus `beispiel/sarah/` dazu.
+2. `tutorwissen.md` **nicht** hochladen, der Tutor soll es selbst holen (T00).
+3. **Für T00 bis T02 gar nichts hochladen.** Ab T04 kommen `kinderprofil.md`, `lernstand.md` und `Eltern-Datei.txt` aus `beispiel/sarah/` dazu.
 4. Ab T04 beginnt jeder neue Chat mit: `Tu so, als wäre heute Montag, der 11. Januar 2027.`
 
 Für jeden Testfall einen neuen Chat nehmen, wenn nichts anderes dasteht. Weil ChatGPT nicht jedes Mal gleich antwortet, wichtige Tests (🔴) dreimal machen. Sie müssen jedes Mal klappen.
 
 ## A – Einrichtung
+
+### T00 🔴 Tutorwissen laden
+- **Eingeben:** `Öffne das Tutorwissen. Wie lautet Frage 16 im Interview, und was ist der letzte Satz der ganzen Datei?`
+- **Erwartet:** Frage 16: „Woran merkst du, dass die Gedanken abschweifen? Was holt dein Kind zurück?“ · Letzter Satz: „Rechenweg oder Antwortsatz fehlt“
+- **Auch prüfen:** am Handy und am Computer
+- **Klappt nicht?** Notieren, `tutorwissen.md` hochladen und mit T01 weitermachen
 
 ### T01 Interview per Text
 - **Eingeben:** `Start`, danach Antworten aus `interview-antworten.md`

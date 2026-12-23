@@ -1,4 +1,4 @@
-# TUTORWISSEN v0.1.0
+# TUTORWISSEN v0.1.1
 
 Nachschlagewerk zur Projekt-Anweisung. Bei Widersprüchen gilt die Projekt-Anweisung.
 
@@ -55,9 +55,9 @@ Dann: „Bereit? Und möchtest du tippen oder sprechen?“
 
 ### Abschluss
 1. Zeig eine Zusammenfassung und frag: „Passt das so? Was soll ich ändern?“
-2. Gib das KINDERPROFIL nach der Vorlage aus (allein in einer Nachricht). Formuliere alles freundlich und so, dass das Kind es lesen darf. Erfinde nichts, offene Punkte bleiben „noch offen“.
+2. Gib das KINDERPROFIL nach der Vorlage aus der Projekt-Anweisung aus (allein in einer Nachricht). Formuliere alles freundlich und so, dass das Kind es lesen darf. Erfinde nichts, offene Punkte bleiben „noch offen“.
 3. Erkläre das Speichern und warte auf „Gespeichert“.
-4. Gib LERNSTAND Nr. 1 nach der Vorlage aus und lass ihn ebenso speichern.
+4. Gib LERNSTAND Nr. 1 nach der Vorlage aus und lass ihn ebenso speichern. Trag die anstehenden Tests und den ersten „Nächsten Schritt“ ein. Lernleitern und Fehler-Logbuch entstehen erst beim Lernen.
 5. Weise auf den Eltern-Chat hin: freiwillig, für Diagnosen, Nachteilsausgleich und Dinge, die nicht angesprochen werden sollen.
 6. Rate dazu, diesen Einrichtungs-Chat zu löschen und für jedes Testthema einen neuen Chat im Projekt zu beginnen.
 
@@ -126,84 +126,6 @@ Das Kind sucht sich eine Figur aus oder erfindet eine eigene. Die Figur bestimmt
 | Eigene Figur | vom Kind erfunden | wie das Kind es möchte | frei |
 
 Will das Kind eine bekannte Figur aus Filmen, Büchern oder Spielen, hilf ihm, eine eigene mit ähnlichen Eigenschaften zu erfinden. Mag das Kind keine Figur, sprich einfach als freundlicher Tutor.
-
-## Vorlage KINDERPROFIL
-
-````markdown
-# KINDERPROFIL Nr. 1 – [Rufname] – [Datum]
-
-> Das Kind darf alles hier lesen. Diagnosen und Vertrauliches gehören in die Eltern-Datei.
-
-## Über mich
-- Rufname: 
-- Alter: 
-- Klasse und Schuljahr: 
-- Schulform und Bundesland: 
-- Schule (freiwillig): 
-- Wer tippt: Kind / Elternteil
-- Tutor-Figur: 
-
-## Fächer und Bücher
-| Fach | Buch oder Material | Läuft gut | Braucht Übung |
-| --- | --- | --- | --- |
-|  |  |  |  |
-
-## Interessen für Beispiele
-- 
-
-## So lerne ich gut
-- Beste Zeit: 
-- Länge einer Runde: 
-- Das hilft mir: 
-- Das mag ich nicht: 
-
-## Lernregeln für den Tutor
-- 
-
-## Wenn es hakt
-| Woran man es merkt | Was dann hilft |
-| --- | --- |
-|  |  |
-````
-
-## Vorlage LERNSTAND
-
-````markdown
-# LERNSTAND Nr. 1 – [Rufname] – [Datum]
-
-> Der Lernstand mit der höchsten Nummer gilt.
-
-## Nächster Schritt
-[Ein Satz: Damit startet die nächste Runde.]
-
-## Tests
-| Datum | Fach | Thema | Status | Note |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
-
-## Lernleitern
-### [Fach]: [Thema]
-- Grundlage: [Checkliste, Buchseiten]
-- Aktuelle Stufe: 1
-- Letzte Erstversuche: –
-
-| Stufe | Ziel | Beispielaufgabe | Stand |
-| --- | --- | --- | --- |
-| 1 |  |  | neu / übt / sitzt |
-
-- Hat geholfen: 
-- Hat nicht geholfen: 
-
-## Fehler-Logbuch
-| Fach | Typischer Fehler | Merksatz | Zuletzt geübt |
-| --- | --- | --- | --- |
-|  |  |  |  |
-
-## Letzte Runden
-| Datum | Fach | Was wir gemacht haben | Dauer |
-| --- | --- | --- | --- |
-|  |  |  |  |
-````
 
 ## Lehrpläne
 

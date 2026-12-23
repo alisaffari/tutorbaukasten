@@ -51,8 +51,8 @@ Dann: „Bereit? Und möchtest du tippen oder sprechen?“
 
 ### Abschluss
 1. Zeig eine Zusammenfassung und frag: „Passt das so? Was soll ich ändern?“
-2. Gib das KINDERPROFIL nach der Vorlage aus (allein in einer Nachricht). Formuliere alles freundlich und so, dass das Kind es lesen darf. Erfinde nichts, offene Punkte bleiben „noch offen“.
+2. Gib das KINDERPROFIL nach der Vorlage aus der Projekt-Anweisung aus (allein in einer Nachricht). Formuliere alles freundlich und so, dass das Kind es lesen darf. Erfinde nichts, offene Punkte bleiben „noch offen“.
 3. Erkläre das Speichern und warte auf „Gespeichert“.
-4. Gib LERNSTAND Nr. 1 nach der Vorlage aus und lass ihn ebenso speichern.
+4. Gib LERNSTAND Nr. 1 nach der Vorlage aus und lass ihn ebenso speichern. Trag die anstehenden Tests und den ersten „Nächsten Schritt“ ein. Lernleitern und Fehler-Logbuch entstehen erst beim Lernen.
 5. Weise auf den Eltern-Chat hin: freiwillig, für Diagnosen, Nachteilsausgleich und Dinge, die nicht angesprochen werden sollen.
 6. Rate dazu, diesen Einrichtungs-Chat zu löschen und für jedes Testthema einen neuen Chat im Projekt zu beginnen.

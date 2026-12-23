@@ -18,4 +18,5 @@ Danke, dass du hilfst! Auch ohne Programmieren geht viel: testen, Texte vereinfa
 
 ## Release
 1. `VERSION` und `CHANGELOG.md` anpassen, bauen, prüfen, committen.
-2. `git tag v1.2.3` und Tag pushen. GitHub prüft alles und veröffentlicht das Release mit den fertigen Dateien.
+2. `git tag -a v1.2.3 -m "Version 1.2.3"`, dann beides **zusammen** hochladen: `git push origin main v1.2.3`. Die Projekt-Anweisung lädt ihr Wissen aus genau diesem Tag, ohne ihn führt der Link ins Leere.
+3. GitHub prüft alles und veröffentlicht das Release mit den fertigen Dateien.

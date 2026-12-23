@@ -9,23 +9,28 @@
 - Handy, Tablet oder Computer. Das Projekt liegt in deinem ChatGPT-Konto und ist deshalb auf allen Geräten gleich.
 - Etwas Zeit und Ruhe für das Interview. Du brauchst **kein** GitHub-Konto.
 
-## In 4 Schritten eingerichtet
-1. **Training abschalten:** In ChatGPT unter Einstellungen → Datenkontrollen „Das Modell für alle verbessern“ ausschalten. [Genaue Anleitung](docs/datenschutz.md)
-2. **Projekt anlegen:** Neues Projekt erstellen und den Text aus [`projekt-anweisung.txt`](dist/chatgpt/projekt-anweisung.txt) bei den Anweisungen einfügen.
-3. **Wissen hinzufügen:** [`tutorwissen.md`](dist/chatgpt/tutorwissen.md) ins Projekt laden.
-4. **„Start“ schreiben:** Der Tutor stellt dir Fragen zu deinem Kind. Tippen oder sprechen, wie du magst.
+## So geht’s
 
-Am einfachsten geht es mit der **Einrichtungs-Seite** [`docs/index.html`](docs/index.html): Datei im Browser öffnen, auf „Kopieren“ tippen, fertig. Ausführlich mit Tipps: [ChatGPT einrichten](docs/chatgpt-einrichten.md)
+### 👉 [Zur Einrichtungs-Seite](https://alisaffari.github.io/tutorbaukasten/)
+
+1. **Text einfügen:** In ChatGPT ein neues Projekt anlegen und den kopierten Text bei den Anweisungen einfügen.
+2. **„Start“ schreiben:** Das machst du als Elternteil. Der Tutor stellt dir Fragen zu deinem Kind, du tippst oder sprichst. Daraus erstellt er das **Kinderprofil** und den ersten **Lernstand**. Beide speicherst du mit „Zu Projektquellen hinzufügen“.
+3. **Loslernen:** Neuer Chat, Foto der Checkliste, und dein Kind kann anfangen.
+
+Schalte vorher das [Training mit euren Daten ab](docs/datenschutz.md#training-abschalten). Ausführlich mit Hilfe bei Problemen: [ChatGPT einrichten](docs/chatgpt-einrichten.md)
+
+## So lernt ihr für einen Test
+1. Neuer Chat im Projekt, für jedes Testthema ein eigener.
+2. Checkliste fotografieren und dazuschreiben: „Ich schreibe am 21. Januar Mathe. Mach mir einen Plan.“
+3. Der Tutor gibt eine Aufgabe nach der anderen und erst Tipps, dann Lösungen.
+4. Am Ende „Fertig“ schreiben und den neuen Lernstand speichern.
+
+**Mit Plan, Beispiel-Chat und Sätzen zum Kopieren:** [Für einen Test oder ein Thema lernen](docs/fuer-einen-test-lernen.md)
+
+**Du lernst mit und tippst selbst?** Schreib „Jetzt tippe ich“. Dann sagt dir der Tutor in jeder Nachricht, was du vorliest und was du eintippst.
 
 ## Erst einmal ausprobieren?
 Nimm unser erfundenes [Beispielkind Sarah](beispiel/sarah/README.md). So siehst du, wie der Tutor arbeitet, bevor du etwas über dein Kind eingibst.
-
-## So läuft eine Lernrunde
-1. Neuer Chat im Projekt, zum Beispiel „Hallo, Mathe bitte“. Foto der Checkliste oder Buchseite dazu.
-2. Der Tutor gibt eine Aufgabe nach der anderen und erst Tipps, dann Lösungen.
-3. Am Ende „Fertig“ schreiben. Den neuen **Lernstand** mit „Zu Projektquellen hinzufügen“ speichern.
-
-**Du lernst mit und tippst selbst?** Schreib „Jetzt tippe ich“. Dann sagt dir der Tutor in jeder Nachricht, was du vorliest und was du eintippst.
 
 ## Ab welchem Alter?
 - **Unter 13:** nur gemeinsam mit dir, über dein Konto.

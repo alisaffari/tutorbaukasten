@@ -35,16 +35,17 @@ def fuelle(text, werte):
 def ausgaben():
     version, slug = lies("VERSION").strip(), repo_slug()
     # Immer die feste Version laden, nie den Entwicklungsstand.
-    link = (f"Fehlt TUTORWISSEN, öffne nur diese Adresse: https://raw.githubusercontent.com/{slug}/v{version}"
-            "/dist/chatgpt/tutorwissen.md. Klappt das nicht, sag es und arbeite mit dieser Anweisung weiter."
-            if slug else "Fehlt TUTORWISSEN, bitte darum, tutorwissen.md hochzuladen, und arbeite solange mit dieser Anweisung.")
-    anweisung = fuelle(lies("kern/anweisung.md"), {"VERSION": version, "WISSEN_LINK": link})
+    link = ("Liegt es nicht in den Projektquellen, öffne genau diese Adresse und lies die Datei bis zum Ende: "
+            f"https://raw.githubusercontent.com/{slug}/v{version}/dist/chatgpt/tutorwissen.md – "
+            "Klappt das nicht, sag es kurz und arbeite mit dieser Anweisung weiter."
+            if slug else "Liegt es nicht in den Projektquellen, bitte darum, tutorwissen.md hochzuladen, und arbeite solange mit dieser Anweisung.")
+    anweisung = fuelle(lies("kern/anweisung.md"), {
+        "VERSION": version, "WISSEN_LINK": link,
+        "VORLAGE_KINDERPROFIL": lies("vorlage/kinderprofil.md").strip(), "VORLAGE_LERNSTAND": lies("vorlage/lernstand.md").strip()})
     plaene = sorted(p for p in (ROOT / "lehrplaene").rglob("*.md") if p.parent != ROOT / "lehrplaene")
     wissen = "\n\n".join([
         f"# TUTORWISSEN v{version}\n\nNachschlagewerk zur Projekt-Anweisung. Bei Widersprüchen gilt die Projekt-Anweisung.",
         lies("kern/interview.md").strip(), lies("kern/lernregeln.md").strip(), lies("kern/figuren.md").strip(),
-        "## Vorlage KINDERPROFIL\n\n````markdown\n" + lies("vorlage/kinderprofil.md").strip() + "\n````",
-        "## Vorlage LERNSTAND\n\n````markdown\n" + lies("vorlage/lernstand.md").strip() + "\n````",
         "## Lehrpläne",
         *[re.sub(r"^(#+) ", r"##\1 ", p.read_text(encoding="utf-8").strip(), flags=re.M) for p in plaene],
     ]) + "\n"
@@ -52,7 +53,7 @@ def ausgaben():
         "VERSION": version, "ELTERNDATEI_PY": lies("kern/elterndatei.py").strip(),
         "VORLAGE_ELTERN": "````markdown\n" + lies("vorlage/eltern-datei.md").strip() + "\n````"})
     seite = fuelle(lies("scripts/seite.html"), {
-        "VERSION": version, "ANWEISUNG": html.escape(anweisung), "WISSEN": html.escape(wissen), "ELTERN": html.escape(eltern)})
+        "VERSION": version, "TEST_LINK": f"https://github.com/{slug}/blob/main/docs/fuer-einen-test-lernen.md" if slug else "fuer-einen-test-lernen.md", "ANWEISUNG": html.escape(anweisung), "WISSEN": html.escape(wissen), "ELTERN": html.escape(eltern)})
     return {"dist/chatgpt/projekt-anweisung.txt": anweisung, "dist/chatgpt/tutorwissen.md": wissen,
             "dist/chatgpt/eltern-chat.txt": eltern, "docs/index.html": seite}
 

@@ -20,6 +20,7 @@ button{font:inherit;font-weight:650;min-height:52px;width:100%;padding:12px 18px
 button.zweit{background:transparent;color:var(--akzent)}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 textarea{width:100%;height:180px;margin-top:12px;font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--text);border:1px solid var(--rand);border-radius:8px;padding:10px}
+textarea.kurz{height:165px;font:inherit;font-size:1rem;margin-bottom:12px}a{color:var(--akzent)}
 summary{cursor:pointer;padding:10px 0;color:var(--leise)}
 code{background:var(--bg);padding:1px 6px;border-radius:5px}
 </style>
@@ -27,7 +28,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:5px}
 <body>
 <main>
 <h1>Bau deinem Kind einen eigenen Lerntutor</h1>
-<p>Für ChatGPT, am besten mit dem Tarif Go oder höher. Du brauchst nur dein Handy oder deinen Computer.</p>
+<p><b>Text einfügen, „Start“ schreiben, Fragen beantworten.</b> Für ChatGPT, am besten mit dem Tarif Go oder höher.</p>
 
 <section class="hinweis">
 <h2>Vorher: Training abschalten</h2>
@@ -36,7 +37,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:5px}
 </section>
 
 <section>
-<h2>1. Projekt anlegen</h2>
+<h2>1. Text einfügen</h2>
 <p>Tippe in ChatGPT auf <b>Neues Projekt</b> und gib ihm einen Namen, zum Beispiel „Lernen mit Sarah“.</p>
 <p>Kopiere diesen Text und füge ihn im Projekt bei den <b>Anweisungen</b> ein:</p>
 <button type="button" data-kopiere="anweisung">Projekt-Anweisung kopieren</button>
@@ -44,16 +45,23 @@ code{background:var(--bg);padding:1px 6px;border-radius:5px}
 </section>
 
 <section>
-<h2>2. Tutorwissen hinzufügen</h2>
-<p>Lade die Datei herunter und füge sie im Projekt bei den <b>Quellen</b> oder <b>Dateien</b> hinzu.</p>
-<button type="button" data-lade="wissen" data-name="tutorwissen.md">tutorwissen.md herunterladen</button>
-<textarea id="wissen" hidden>{{WISSEN}}</textarea>
+<h2>2. „Start“ schreiben</h2>
+<p>Das machst du als Elternteil. Öffne im Projekt einen neuen Chat und schreib <code>Start</code>. Der Tutor fragt dich nach deinem Kind. Du kannst tippen oder alles per Sprache erzählen.</p>
+<p>Aus deinen Antworten erstellt er zwei Dokumente:</p>
+<ul>
+<li><b>Kinderprofil:</b> wie dein Kind gut lernt</li>
+<li><b>Lernstand Nr. 1:</b> welche Tests anstehen und womit es losgeht</li>
+</ul>
+<p>Speichere beide: Menü der Nachricht öffnen und <b>„Zu Projektquellen hinzufügen“</b> wählen. Lösch danach diesen Chat, denn dein Kind braucht ihn nicht.</p>
 </section>
 
 <section>
-<h2>3. „Start“ schreiben</h2>
-<p>Öffne im Projekt einen neuen Chat und schreib <code>Start</code>. Der Tutor stellt dir jetzt Fragen zu deinem Kind. Du kannst tippen oder alles per Sprache beantworten.</p>
-<p>Am Ende bekommst du ein <b>Kinderprofil</b> und einen <b>Lernstand</b>. Speichere beide über das Menü der Nachricht mit <b>„Zu Projektquellen hinzufügen“</b>. Danach kann dein Kind loslegen.</p>
+<h2>3. Loslernen</h2>
+<p>Neuer Chat im Projekt, für jedes Testthema ein eigener. Foto der Checkliste dazu und zum Beispiel schreiben:</p>
+<button type="button" data-kopiere="beispiel">Beispiel kopieren</button>
+<textarea id="beispiel" class="kurz" readonly aria-label="Beispiel für den ersten Lern-Chat">Ich schreibe am Donnerstag, 21. Januar einen Mathetest über Prozentrechnung. Hier ist die Checkliste. Mach mir einen Plan und lass uns mit etwas Leichtem anfangen.</textarea>
+<p>Am Ende jeder Runde <code>Fertig</code> schreiben und den neuen Lernstand speichern. So weiß der Tutor beim nächsten Mal, wo es weitergeht.</p>
+<p><a href="{{TEST_LINK}}">Beispiel ansehen: So lernt Sarah für ihren Mathetest</a></p>
 </section>
 
 <section>
@@ -64,6 +72,12 @@ code{background:var(--bg);padding:1px 6px;border-radius:5px}
 <p><b>Merk dir das Passwort gut.</b> Geht es verloren, musst du die Eltern-Datei neu anlegen. Kinderprofil und Lernstände bleiben erhalten.</p>
 <p class="leise">Das sind Gesundheitsdaten, und OpenAI verarbeitet sie. Die Verschlüsselung verhindert nur, dass dein Kind sie zufällig liest. Lösch den Chat danach.</p>
 </section>
+
+<details><summary>Der Tutor kann sein Wissen nicht laden?</summary>
+<p>Dann lade diese Datei herunter und füge sie im Projekt bei den <b>Quellen</b> oder <b>Dateien</b> hinzu.</p>
+<button type="button" class="zweit" data-lade="wissen" data-name="tutorwissen.md">tutorwissen.md herunterladen</button>
+<textarea id="wissen" hidden>{{WISSEN}}</textarea>
+</details>
 
 <p class="leise">Tutorbaukasten v{{VERSION}}, frei und quelloffen (MIT-Lizenz). Kein Angebot von OpenAI.</p>
 <p role="status" aria-live="polite" id="status" class="leise"></p>
@@ -79,7 +93,7 @@ document.querySelectorAll('[data-kopiere]').forEach(k => k.addEventListener('cli
   const feld = document.getElementById(k.dataset.kopiere);
   try { await navigator.clipboard.writeText(feld.value); melde(k, 'Kopiert ✓'); }
   catch (e) {
-    feld.closest('details').open = true; feld.focus(); feld.select();
+    const d = feld.closest('details'); if (d) d.open = true; feld.focus(); feld.select();
     let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
     melde(k, ok ? 'Kopiert ✓' : 'Bitte den markierten Text kopieren');
   }

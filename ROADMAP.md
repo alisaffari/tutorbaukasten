@@ -3,12 +3,12 @@
 ## 0.1 – ChatGPT zum Testen
 Interview, Lernstand, Eltern-Datei, Eltern-Modus, NRW-Gymnasium, Beispielkind Sarah
 
-## Vor der Veröffentlichung klären
-- [ ] Testfälle T01 bis T20 mit einem Go-Konto
-- [ ] Kann ChatGPT `tutorwissen.md` selbst aus dem Repo laden? Dann fällt der Upload weg.
+## Noch zu klären, bevor wir es breit empfehlen
+- [ ] Testfälle T00 bis T20 mit einem Go-Konto
+- [ ] Lädt ChatGPT `tutorwissen.md` zuverlässig selbst, auf Handy und Computer? (T00)
 - [ ] Läuft die Verschlüsselung in ChatGPT Go zuverlässig?
 - [ ] Geteiltes Projekt mit einem Teen-Konto
-- [ ] `REPO_SLUG` in `projekt.env` eintragen und GitHub Pages für `docs/` einschalten
+- [x] Repo veröffentlichen und Einrichtungs-Seite einschalten
 
 ## Danach
 - Claude, dann Gemini
